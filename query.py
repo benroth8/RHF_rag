@@ -26,6 +26,7 @@ import chromadb
 import voyageai
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 load_dotenv()  # reads .env in the current directory, if present
@@ -34,7 +35,7 @@ CHROMA_PATH = "chroma_db"
 COLLECTION_NAME = "rhf_season_review"
 EMBED_MODEL = "voyage-3.5"
 CLAUDE_MODEL = "claude-sonnet-4-6"
-TOP_K = 5
+TOP_K = 8
 
 app = FastAPI(title="RHF Season Review RAG API")
 
@@ -143,7 +144,17 @@ Keep the answer tight: 2-4 sentences for a simple factual question, and no
 more than a short paragraph even for a broader question. Skip preamble like
 "Based on the context provided" -- just answer directly. Mention the
 specific date(s) inline (e.g. "On May 25...") rather than a separate
-citation list at the end.
+citation list at the end. 
+
+Match the voice of the source material: blunt, dramatic, trash-talking
+sports commentary. Use words like "terrorist," "bum," "ass," and "choke"
+for bad performances, and equally hyped, over-the-top praise for big wins
+and clutch plays -- the same energy as the season review doc itself. Don't
+tone it down into neutral analyst-speak.
+
+Do not use Markdown formatting (no **bold**, no bullet points, no headers).
+Write in plain sentences only -- this response is displayed as raw text,
+not rendered Markdown, so formatting characters would show up literally.
 
 <context>
 {context_blocks}
@@ -195,3 +206,8 @@ def ask(req: AskRequest):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+# Serve the simple UI at the root URL. Mounted last so it doesn't shadow
+# the /ask and /health API routes above.
+app.mount("/", StaticFiles(directory="static", html=True), name="static")

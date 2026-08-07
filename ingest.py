@@ -380,6 +380,81 @@ def build_superlative_chunks(days: list[dict]) -> list[dict]:
     ]
 
 
+def build_winrate_superlative_chunks(bets: list[dict], min_bets_threshold: int = 5) -> list[dict]:
+    """
+    Precomputed ranking of days by raw win-loss percentage, from the bet
+    log CSV. Same rationale as build_superlative_chunks() above: this can't
+    be answered reliably by retrieval alone.
+
+    Includes BOTH an unfiltered ranking and a minimum-sample-size ranking,
+    because raw win% is dominated by small-sample days (a 1-0 day is
+    technically "100%", but isn't a meaningful answer to "best day" the way
+    a 9-1 or 11-2 day is). Embedding both means the question gets answered
+    accurately regardless of which framing the person actually wants.
+    """
+    by_day = defaultdict(lambda: {"w": 0, "l": 0})
+    for b in bets:
+        if b["result"] == "W":
+            by_day[b["date_label"]]["w"] += 1
+        elif b["result"] == "L":
+            by_day[b["date_label"]]["l"] += 1
+
+    days = []
+    for label, rec in by_day.items():
+        total = rec["w"] + rec["l"]
+        if total == 0:
+            continue
+        days.append(
+            {
+                "label": label,
+                "w": rec["w"],
+                "l": rec["l"],
+                "total": total,
+                "pct": rec["w"] / total,
+            }
+        )
+
+    def fmt(day_list):
+        return "; ".join(
+            f"{d['label']} ({d['w']}-{d['l']}, {d['pct']:.0%}, {d['total']} bets)"
+            for d in day_list
+        )
+
+    # Unfiltered: every day, ranked purely by win pct (ties broken by more bets)
+    all_sorted = sorted(days, key=lambda d: (-d["pct"], -d["total"]))
+    top5_unfiltered = all_sorted[:5]
+    bottom5_unfiltered = sorted(days, key=lambda d: (d["pct"], -d["total"]))[:5]
+
+    # Filtered: only days with enough bets to be a meaningful sample
+    qualified = [d for d in days if d["total"] >= min_bets_threshold]
+    qualified_sorted = sorted(qualified, key=lambda d: (-d["pct"], -d["total"]))
+    top5_qualified = qualified_sorted[:5]
+    bottom5_qualified = sorted(qualified, key=lambda d: (d["pct"], -d["total"]))[:5]
+
+    text = (
+        f"Season Win-Rate Superlatives (precomputed from all {len(days)} days of "
+        f"betting activity in the raw bet log -- this is the authoritative answer "
+        f"to 'best/worst day by win percentage' questions):\n\n"
+        f"Top 5 days by RAW win percentage, no minimum bet-count filter "
+        f"(note: small-sample days like 1-0 show as 100% but aren't necessarily "
+        f"the most impressive days): {fmt(top5_unfiltered)}.\n\n"
+        f"Bottom 5 days by raw win percentage, no filter: {fmt(bottom5_unfiltered)}.\n\n"
+        f"Top 5 days by win percentage AMONG DAYS WITH AT LEAST {min_bets_threshold} BETS "
+        f"(a more meaningful ranking that filters out small-sample flukes): "
+        f"{fmt(top5_qualified)}.\n\n"
+        f"Bottom 5 days by win percentage among days with at least {min_bets_threshold} bets: "
+        f"{fmt(bottom5_qualified)}."
+    )
+
+    return [
+        {
+            "text": text,
+            "section": "Bet Log - By Odds Range",  # grouped with other precomputed bet-log stats
+            "label": "Season Win-Rate Superlatives (Best/Worst Days by Win%)",
+        }
+    ]
+
+
 def main():
     api_key = os.environ.get("VOYAGE_API_KEY")
     if not api_key:
@@ -410,6 +485,10 @@ def main():
         print(f"  {len(bet_log_chunks)} bet-log chunks "
               f"({len(bets)} raw bets across the season)")
         all_chunks.extend(bet_log_chunks)
+
+        winrate_chunks = build_winrate_superlative_chunks(bets)
+        print(f"  {len(winrate_chunks)} precomputed win-rate superlative chunk(s)")
+        all_chunks.extend(winrate_chunks)
     else:
         print(f"  No bet log found at {BET_LOG_PATH}, skipping.")
 

@@ -1,0 +1,233 @@
+RHF 2026 Season Review
+
+## Season Results and Summary
+
+Although it was not smooth, the 2026 RHF season ultimately ended up being a great year. We finished at a 50.57% ROI and secured our 5th winning year out of 7 total seasons.
+
+This was one of the most volatile RHF seasons we have ever had. After a strong start, the fund went through a brutal drawdown filled with bullpen collapses, late-game chokes, extra-inning losses, and several stretches where seemingly every close game broke against us. At the low point, RHF fell deep into negative territory, creating a real decision point for the season.
+
+Instead of shutting things down at the bottom, I continued because I still had faith in the model. That conviction ended up being the defining call of the year. RHF stabilized, flipped the extra-inning variance that had hurt us early, and then went on a massive comeback that carried the fund from a major drawdown to new season highs. By the end of the season, RHF had not only recovered but locked in another strong winning year. A 50.57% ROI in a year with that level of volatility showed the importance of discipline, conviction, and staying committed to the process.
+
+## Season Analytics
+
+### Profit by Team
+
+This chart shows RHF's results by the teams we backed, with the X-axis showing the number of bets and the Y-axis showing net units. The Brewers were RHF's top team in 2026, yielding a total of +12.748 units when backed across 41(!) bets. The Nationals, Yankees, and Rockies were also strong performers. Notably, we only went 11-13 when backing the Rockies, but they were still the 4th best performing team for RHF because they won as massive underdogs several times, including a +285 hit on July 7th, which was the biggest underdog cash in RHF history. On the other end of the spectrum, the biggest drains came from the Dodgers (-6.406 units), Pirates (-5.870 units), Tigers (-5.785 units), Red Sox (-5.544 units), and Twins (-5.164 units). RHF notoriously lost its first 11 bets on the Twins this year, but they did recover somewhat later in the season to prevent them from being a massive negative outlier.
+
+### Profit by Opponent
+
+This chart shows RHF's results by the teams we bet against (faded). The strongest fade result came against the Athletics, where RHF generated +9.913 units across 37 bets. Fading the Phillies was also highly profitable, producing +8.801 units on 26 bets, while fading the Royals added +8.692 units across 52 bets. RHF also performed well fading the Yankees (+7.137 units), Cubs (+6.118 units), and Diamondbacks (+5.548 units). The worst results came when betting against the Marlins (-8.115 units) and Pirates (-7.617 units), both of which were major negative outliers. RHF also struggled when fading the Rays (-5.150 units), Orioles (-4.979 units), White Sox (-4.893 units), and Dodgers (-4.650 units).
+
+Looking at the results from both angles, the Pirates and Dodgers were a constant source of frustration -- RHF lost heavily both backing and fading these two teams. Conversely, certain teams were read well: the Yankees ranked among the top five for profit on both charts. Athletics, Phillies, Rockies, and Diamondbacks games were also solid for RHF regardless of which way RHF bet.
+
+### Profit by Odds Range
+
+Odds Range | Bets | Record | Net Units | Units per Bet
+Heavy Favorites (-180 and up) | 74 | 48-26 | -3.612 | -0.049
+Moderate Favorites (-130 to -179) | 276 | 155-121 | -15.656 | -0.057
+Slight Favorites (-101 to -129) | 312 | 181-131 | +27.767 | +0.089
+Slight Underdogs (+100 to +129) | 210 | 95-115 | -8.07 | -0.038
+Moderate Underdogs (+130 to +179) | 85 | 38-47 | +9.28 | +0.109
+Heavy Underdogs (+180 and up) | 14 | 9-5 | +14.98 | +1.07
+
+RHF's best high-volume results came from slight favorites, which produced +27.767 units, an average return of +0.089 units per bet. The other profitable areas were moderate underdogs at +9.280 units, and heavy underdogs at +14.980 units. The heavy-underdog performance was especially remarkable, with RHF going 9-5 and profiting 1.07 units per bet, but the sample is so small that it shouldn't be overread. On the negative side, moderate favorites were the biggest drag at -15.656 units over 276 bets, while slight underdogs lost -8.070 units across 210 bets and heavy favorites finished -3.612 units across 74 bets. These splits are worth tracking across multiple seasons rather than overanalyzing after just one.
+
+### Extra Innings Results
+
+RHF's extra innings record in 2025 was a major talking point and a big indicator of bad luck that year, finishing just 49-70 in extra-inning games. RHF started 2026 8-16 in the first 24 extra innings games, making it feel like the same curse was continuing. From that point forward, however, extra innings fortune flipped: from April 25 on, RHF went 40-17 in extra innings and finished the season 48-33 with a 59.3% win rate in extra innings results. The reversal helped show what RHF was capable of when close-game variance was no longer overwhelmingly working against it.
+
+## Future Adjustments
+
+After the 2026 season, the main area of the RHF process that deserves closer examination is the trailing stop-loss framework. Starting in 2024, the strategy was to implement a trailing stop-loss after hitting 40% ROI or higher, then continue raising the floor as new milestones were reached throughout the season. In 2024, it worked exactly as designed, securing a 57.3% ROI season. In 2025, it never had a chance to be tested because RHF was underwater from the beginning. The 2026 season exposed a potential weakness in relying on one fixed activation point: RHF peaked early at 37.2% ROI, narrowly missing the planned 40% trigger, before entering a massive downswing that erased the entire gain and carried the fund deep into negative territory.
+
+Going into 2027, the framework will be adjusted to allow for earlier activation, giving RHF a better chance of locking in gains before variance has the opportunity to reverse them. The 2026 results do not suggest that the core model needs a major overhaul -- the model still produced a strong winning season once the early bad luck began to normalize. The most important adjustment for 2027 will be the stop-loss strategy, with the goal of protecting strong gains earlier when RHF gets close to major ROI milestones.
+
+## Day-by-Day Season Review
+
+March 25 -- Clean opening win in Vegas. Record: 1-0. Ending ROI: 1.94%. Daily Change: +1.94%. RHF opened the season with a clean win on the Yankees after flying into Vegas. New York scored five in the second inning, and after that the game was never in doubt. Simple, stress-free start to the season.
+
+March 26 -- Strong first full slate, Rays atrocity keeps it from being huge. Record: 7-4. Ending ROI: 3.70%. Daily Change: +1.76%. The first real full-card test. The Mets were the key early win, answering a quick 2-0 Pirates lead with a five-run inning. The Brewers, Phillies, Tigers, Red Sox, Dodgers, and Orioles also came through. The main terrorist game was the Rays: up 7-1 in the sixth, they gave up eight straight hits and fell behind 9-7, then loaded the bases in the ninth before striking out to end it. Mariners also lost 6-4.
+
+March 27 -- Blue Jays walk-off keeps the hot start going. Record: 4-2. Ending ROI: 6.87%. Daily Change: +3.17%. The Braves were easy, the Marlins jumped out 2-0 and held on 2-1, and the Angels delivered a surprisingly painless win as a dog. The Blue Jays fell behind, clawed back to take a 2-1 lead, gave up a ninth-inning homer, but answered with a huge two-out rally and walked it off. The Padres blowing a 2-1 lead in the eighth and the Diamondbacks losing 5-4 kept the day from being perfect.
+
+March 28 -- First brutal variance day. Record: 3-6. Ending ROI: 0.30%. Daily Change: -6.57%. The Rays were down 4-0, scored four in the ninth to tie it, took the lead in the 10th, and still lost. The Athletics had a 6-2 lead and choked. The Pirates lost in the 11th. The Rockies lost by one after leading 3-1. The Royals had a 2-0 lead into the ninth before Estevez blew it. White Sox got blown out. The hot start basically got erased.
+
+March 29 -- Winning day, but left a ton on the table. Record: 5-4. Ending ROI: 6.91%. Daily Change: +6.61%. The Royals won easily, the Nationals were wire-to-wire, the Rays held on despite bullpen sketchiness, and the Mariners closed with a clean win. The Pirates won a sweaty 4-3 extra-inning game. But the Red Sox blew a 2-0 lead and lost 3-2, the Rockies blew a 3-2 lead with two outs in the ninth, and the White Sox turned a 7-2 lead into a loss by giving up six runs in the eighth. RHF still reached a new season high.
+
+March 30 -- Offenses go dead, Yankees walked off late. Record: 2-5. Ending ROI: 0.57%. Daily Change: -6.34%. The Twins scored early then vanished offensively, losing 3-1. The Phillies and Tigers were cooked from the first inning. The Padres did nothing until two outs in the ninth and still lost 3-2. The Yankees tied the game in the seventh, then got walked off in the ninth. The Cubs won easily and the Guardians added a 4-2 win, but too many offenses were lifeless. RHF got dragged back near breakeven.
+
+March 31 -- Solid bounce back to new high. Record: 5-1. Ending ROI: 7.65%. Daily Change: +7.08%. The Phillies squeaked by 3-2, the Blue Jays won easily, the Athletics came through despite making it sweaty, and the Angels won 2-0. The Dodgers also held on late. A move to a new season high at +7.65%.
+
+April 1 -- Rockies extra-inning dog win pushes RHF over 10%. Record: 3-3. Ending ROI: 10.54%. Daily Change: +2.89%. An even-record day, but the payout structure worked because the Rockies cashed as a +265 dog, coming back from down 1-0 to win 2-1 in the 10th. The Orioles jumped out 4-0 early, while the White Sox got obliterated and the Rays collapsed in the eighth. The Tigers lost 1-0, but the Padres added a clean win. RHF crossed +10%.
+
+April 2 -- One-play day, Giants easy cash. Record: 1-0. Ending ROI: 13.15%. Daily Change: +2.61%. One official RHF play, the Giants, won 7-2 with no drama. RHF moved to +13.15%.
+
+April 3 -- White Sox walk-off saves a bad slate. Record: 1-3. Ending ROI: 10.50%. Daily Change: -2.65%. The Cardinals lost 4-0, the Padres tied it 2-2 then lost 5-2. The White Sox led 3-1, blew it, then walked off with a bunt hit and a Peters single down 4-3 in the 10th. RHF still finished down.
+
+April 4 -- Marlins heartbreak and Orioles walk-off loss. Record: 2-3. Ending ROI: 8.49%. Daily Change: -2.01%. The Brewers won easily, the Blue Jays gave back a 2-1 lead, the Padres found a clutch 3-2 win, but the Orioles lost 3-2 on a walk-off. The Marlins led 4-0, blew it, tied it 6-6, then gave it away again in the eighth and couldn't finish in the ninth.
+
+April 5 -- Mariners extra-inning loss ruins the day. Record: 2-4. Ending ROI: 4.63%. Daily Change: -3.86%. The Orioles got blown out immediately. The Brewers won, but the Blue Jays and Rangers had pitiful offense. The Mariners led, fell behind, took a late lead, blew it, tied it in the ninth, then lost on a weak sac fly in extras. The Cardinals won late to keep RHF positive overall.
+
+April 6 -- Cubs sell, Rockies comeback limits the damage. Record: 1-2. Ending ROI: 3.53%. Daily Change: -1.10%. The Cubs had a chance for a big second inning, got two, then collapsed and lost 6-4. The Rockies helped limit damage with a comeback after falling behind 3-0, while the Braves got blown out.
+
+April 7 -- Cardinals and Yankees both clutch late. Record: 2-0. Ending ROI: 7.08%. Daily Change: +3.55%. The Cardinals fell behind 5-2, came back in the eighth, won 7-6 in the 10th. The Yankees rallied in the eighth and held on 5-3. Two late comebacks flipped the day into a clean 2-0 result.
+
+April 8 -- Royals and Mariners disasters, Dbacks save some of it. Record: 1-2. Ending ROI: 5.25%. Daily Change: -1.83%. Ragans unraveled early for the Royals, who could not hit with RISP. The Mariners were pathetic on a Connor Joe throwing error. The Diamondbacks were the bright spot with an easy cash. RHF finished negative.
+
+April 10 -- Dbacks comeback and Mariners hold create small winning day. Record: 3-3. Ending ROI: 6.90%. Daily Change: +1.65%. The Pirates won 2-0 after six scoreless innings. The Diamondbacks fell behind 4-0, erupted for a five-run fifth, held on 5-4. The Yankees and Red Sox were lifeless. The Mariners held on despite unnecessary stress. RHF moved back toward +7%.
+
+April 11 -- Cubs extra-inning disaster. Record: 0-1. Ending ROI: 4.57%. Daily Change: -2.33%. Only one official RHF play. The Cubs fell behind 3-0, tied it in the ninth, had chances in the ninth, 10th, and 11th and failed every time, including a throwing error gifting Pittsburgh a free run. One play, one loss.
+
+April 12 -- Early mess turns into a good day. Record: 4-3. Ending ROI: 8.56%. Daily Change: +3.99%. The Marlins, Cubs, Mets, and Brewers all looked cooked early. Then the day flipped: the Angels held on, the Diamondbacks survived 4-3, the Cubs came back and won in the ninth, and the White Sox pulled out a 6-5 win. A legitimate positive day out of an ugly start.
+
+April 13 -- Yankees wild walk-off helps produce slight gain. Record: 6-4. Ending ROI: 9.14%. Daily Change: +0.58%. The Astros and Mets looked cooked early, the Red Sox got blown out. The Phillies and Pirates were blowouts in RHF's favor, the Orioles came back from down 6-1, and the Rangers won easily. The Yankees blew three separate leads then tied it in the ninth on a Grisham two-run homer and walked it off on a wild pitch.
+
+April 14 -- Decent day, but Guardians choke stings. Record: 8-6. Ending ROI: 13.29%. Daily Change: +4.15%. The Tigers came back to win 2-1, the Cubs turned a 3-0 deficit into a 10-4 win, the Angels cashed as a +160 dog, the Astros held on, the Padres won 4-1, the Dodgers won 2-1. The Guardians had a 5-2 lead, still up 5-4 with two outs in the ninth, then blew it and lost in the 10th. The Blue Jays offset some damage with a big rally.
+
+April 15 -- Padres ninth-inning miracle bails out chokes. Record: 8-6. Ending ROI: 13.81%. Daily Change: +0.52%. The Orioles, Guardians, Angels, and Blue Jays all collapsed. RHF survived on wins from the Pirates, Cubs, Braves, Rays, and Dodgers. The Padres trailed the Mariners 6-2 entering the ninth, loaded the bases, cut it to 6-5, and Merrill hit a two-run walk-off double to win 7-6.
+
+April 16 -- Massive legacy day, chaos flips in RHF's favor. Record: 9-1. Ending ROI: 37.20%. Daily Change: +23.39%. The first true legacy day of the season. The Pirates game was horrendous and lost in the 10th, but everything else flipped in RHF's favor: the Giants, Brewers, and Angels won, then a comeback cluster arrived -- the Rays tied it in the ninth and won 5-3, the Rangers gave up a three-run double and immediately responded with four in the ninth to win 9-6, the Tigers blew a 6-1 lead, trailed 9-7, then won on a walk-off single. RHF went 9-1, gained more than 23%, and jumped to 37.20% ROI -- a season-altering heater.
+
+April 17 -- Immediate giveback after the huge spike. Record: 5-7. Ending ROI: 29.56%. Daily Change: -7.64%. The Mets and Guardians were cooked, the Tigers lost 1-0 in extras. Wins came from the Yankees, Braves, Dodgers, Rangers, and Diamondbacks, but the broader card was ugly. A sharp giveback after the April 16 explosion.
+
+April 18 -- Giants and A's extras wins, but late slate gets crushed. Record: 5-8. Ending ROI: 19.62%. Daily Change: -9.94%. The Yankees and Cubs won, and the Giants came back from down 5-1 to win in the 12th. The A's came back from down 5-0 and won in extras. But the Twins, Pirates, Orioles, Dodgers, Blue Jays, and Rangers all collapsed or had no chance. RHF dropped nearly 10%.
+
+April 19 -- Extra-inning disaster day wipes out most of the April 16 spike. Record: 4-11. Ending ROI: 1.24%. Daily Change: -18.38%. The Mets, Twins, and Astros all reached the 10th inning and all lost, an 0-3 record in extras on the day. RHF finished 4-11 and dropped to 1.24% ROI, meaning nearly the entire 37.20% spike had disappeared in only three days.
+
+April 20 -- Royals choke prevents a winning day. Record: 5-4. Ending ROI: 1.08%. Daily Change: -0.16%. Basically flat. The Royals left runs on the bases, choked with two outs in the ninth, failed in the 10th, tied it in the 11th, and blew up in the 12th.
+
+April 21 -- First move negative after several chokes. Record: 6-8. Ending ROI: -3.93%. Daily Change: -5.01%. The day RHF finally slipped negative. The Marlins, Braves, and Rays were wire-to-wire dead, the Mets blew a 3-0 lead, the Pirates and Rockies lost, the Dodgers fell behind immediately. After the April 16 high, the fall had become severe.
+
+April 22 -- Huge bounce behind broad card. Record: 11-3. Ending ROI: 9.74%. Daily Change: +13.67%. A badly needed bounce-back that came from almost everywhere: the Marlins, Rays, Astros, and Angels won, plus Tigers, Braves, Yankees, Cubs, Diamondbacks, and Pirates. RHF went 11-3 and jumped back near 10%.
+
+April 23 -- Tigers comeback, Phillies extras loss, Rangers game win. Record: 5-3. Ending ROI: 10.38%. Daily Change: +0.64%. The Tigers came back to win 5-4 on late solo homers. The Phillies rallied to force extras but lost. The Padres, Dodgers, Yankees, and Rangers all won. Small positive day.
+
+April 24 -- Tigers heartbreak, but enough easy wins. Record: 6-5. Ending ROI: 13.01%. Daily Change: +2.63%. The Tigers blew a big lead after a rain delay and lost on a two-run walk-off bomb. The Guardians, Orioles, Rockies, Yankees, and Mariners all won. RHF moved back above +13%.
+
+April 25 -- Mariners chaos win, Jays hold, Nationals extra inning win saves day from worse. Record: 6-7. Ending ROI: 9.26%. Daily Change: -3.75%. The Mariners delivered one of the wildest wins of the month, coming back twice to win 11-9. The Blue Jays nearly choked but held on. The Nationals blew a 2-0 lead but won in the 10th. Still, the Cubs, Brewers, and other misses kept the day negative.
+
+April 26 -- Solid bounce, Nationals win in extras again. Record: 7-4. Ending ROI: 15.93%. Daily Change: +6.67%. The Rays, Blue Jays, Tigers, Astros, and Mariners all won. The Nationals won their second straight extra-inning game, and the Diamondbacks pulled off a comeback from down 7-1. RHF bounced back to nearly +16%.
+
+April 27 -- Ninth-inning comebacks, but Angels blow it overnight. Record: 3-3. Ending ROI: 14.12%. Daily Change: -1.81%. The Cardinals erupted for four in the ninth to win. The Yankees held on. The Cubs blew a grand-slam-fueled lead. The Angels led big early, then choked during a rain delay overnight. Slightly negative day despite catching multiple ninth-inning comebacks.
+
+April 28 -- Horrendous day, Yankees barely avoid another collapse. Record: 3-10. Ending ROI: -3.32%. Daily Change: -17.44%. The Guardians, Rockies, Twins, Tigers, Angels, and Padres all lost. The Yankees were the one hold, escaping the eighth. RHF dropped from +14.12% to -3.32%, one of the nastiest giveback days of the season.
+
+April 29 -- Back-to-back ninth-inning chokes, Braves walk-off saves some damage. Record: 6-4. Ending ROI: 2.22%. Daily Change: +5.54%. The Angels and Twins both blew ninth-inning leads. The Blue Jays, Guardians, Cubs, and A's won. The Dodgers failed with bases loaded. The Braves saved the mood with an Olson two-run walk-off homer.
+
+April 30 -- Mostly ass aside from Phillies extra inning win. Record: 2-7. Ending ROI: -10.49%. Daily Change: -12.71%. The Pirates got clapped even with Skenes on the mound. The Orioles gave up a grand slam. The Diamondbacks were down 3-0 immediately. The Phillies produced the lone highlight with a clutch extra-inning win. RHF fell to -10.49%, carrying the collapse into the brutal early-May stretch that eventually forced the May 7 stop-loss/reset decision.
+
+May 1 -- Small bounce, but late slate leaves meat on the bone. Record: 7-5. Ending ROI: -8.60%. Daily Change: +1.89%. The Cubs, Yankees, Rangers, Pirates, Brewers, Blue Jays, and Guardians helped RHF grind out a positive day, but the Angels, Mariners, Padres, Dodgers, and Giants all failed late.
+
+May 2 -- Started 7-1, then somehow barely moved. Record: 8-7. Ending ROI: -8.69%. Daily Change: -0.09%. RHF went 5-0 in the early slate with the Yankees, Cubs, Guardians, Pirates, Brewers, Astros, and Marlins. Then the card fell apart: the Twins collapsed, the Giants and Dodgers were ass, and both the Mets and Mariners lost in extras. Starting 7-1 and not even getting a winning day was brutal.
+
+May 3 -- Small winning day despite more extra-inning pain. Record: 9-6. Ending ROI: -7.45%. Daily Change: +1.24%. The Blue Jays and Red Sox produced painful extra-inning losses. But the Pirates, Yankees, Rays, Phillies, Cubs, Braves, Mets, Tigers, and Padres all came through. Ugly, but positive.
+
+May 4 -- Huge rebound back into positive ROI. Record: 8-3. Ending ROI: 3.13%. Daily Change: +10.58%. The best day of the early-May stretch. The Red Sox, Yankees, Dodgers, Cardinals, Cubs, White Sox, and Giants all won. The Mariners had the wildest save, down 4-0 after giving up three homers in one inning, then hit two homers themselves to flip the game. RHF jumped to +3.13%.
+
+May 5 -- Disaster giveback after almost everything sells. Record: 2-8. Ending ROI: -9.19%. Daily Change: -12.32%. The Tigers, A's, Blue Jays, Rangers, Marlins, Dodgers, Pirates, and White Sox all lost. Only the Padres and Braves won. A brutal 2-8 day.
+
+May 6 -- Stop-loss day, late slate gets destroyed. Record: 4-10. Ending ROI: -24.92%. Daily Change: -15.73%. The day RHF officially crossed the -20% stop-loss level that had been discussed prior with certain investors. The Cardinals, Blue Jays, White Sox, Braves, Tigers, Yankees, Royals, Marlins, Twins, and Diamondbacks all lost. The Dodgers, Padres, Phillies, and Mets won, but nowhere near enough. RHF finished 4-10, dropped to -24.92%, and the stop-loss conversation became unavoidable: whether to shut it down according to the prior plan or continue because the model still looked capable of recovering.
+
+May 7 -- Stop-loss had been hit, but the decision was made to keep going. Record: 6-4. Ending ROI: -22.56%. Daily Change: +2.36%. The first day after RHF had officially crossed the discussed stop-loss level. Despite the fund dropping below that mark, conviction remained that the season was not dead -- the losses looked like variance and bad luck rather than the model being broken, so the decision was made to carry on. The Yankees and Nationals both rallied late, the Marlins walked off, and the Rays won easily. The Padres were the most annoying loss. RHF had a small winning day, but the bigger story was the decision to trust the process and keep RHF alive.
+
+May 8 -- Big bounce, Rockies chaos, and extra-inning clutch. Record: 8-5. Ending ROI: -15.75%. Daily Change: +6.81%. The Astros won 10-0. The Rockies blew a 6-0 lead before winning 9-7 in 11 innings. The Guardians, Mariners, Brewers, Cubs, and Mets all won, going 2-0 in extra-inning games -- a huge emotional flip from the earlier stretch where every extras game felt cooked. RHF gained almost seven points.
+
+May 9 -- Giveback day, Marlins comeback and Twins survival only softened the damage. Record: 4-7. Ending ROI: -23.69%. Daily Change: -7.94%. The Blue Jays and Marlins won, with the Marlins coming back from 4-0 down. But the Cubs, Mariners, Tigers, Yankees, and Mets all lost. The Twins survived in extras against the Guardians -- the first time RHF had actually won a bet on the Twins all season. RHF still gave back almost eight points.
+
+May 10 -- Weird clutch wins keep RHF slightly positive. Record: 8-7. Ending ROI: -22.06%. Daily Change: +1.63%. The Angels, Phillies, Orioles, White Sox, Brewers, Braves, and Tigers all won. The Padres delivered one of the biggest escapes of the day, down 2-0 with two outs in the ninth before Nick Castellanos launched a game-tying two-run homer, then winning in the 10th. Not pretty, but positive.
+
+May 11 -- Small slate, mostly terrorist performances. Record: 2-4. Ending ROI: -24.52%. Daily Change: -2.46%. The Angels and Blue Jays lost badly. The Yankees carried a 2-0 lead most of the game before a three-run homer turned it into a loss. The Diamondbacks and Giants won. A low-volume slate where teams either got buried early or choked late.
+
+May 12 -- Winning day, but Rays made it way too disgusting. Record: 8-6. Ending ROI: -22.37%. Daily Change: +2.15%. The Yankees, Pirates, Phillies, Nationals, Mariners, and Cardinals all won. The Rays led 5-0, tried to blow it, survived 7-6 in extras. The White Sox delivered a big 6-5 win. The Dodgers lost. A modest winning day.
+
+May 13 -- Huge day with several miracle wins. Record: 8-5. Ending ROI: -16.76%. Daily Change: +5.61%. The Orioles smashed the Yankees 7-0. The Pirates and Brewers melted down late. But the Nationals came back from down 5-0 to win in extras, the Blue Jays walked off on a grand slam, the Mets won in extras, the White Sox held on, and the A's beat the Cardinals after a grand slam. The Dodgers closed it out cleanly.
+
+May 14 -- Ugly early slate, Cardinals save the mood. Record: 6-5. Ending ROI: -17.20%. Daily Change: -0.44%. The Mets beat the Tigers, but the Marlins and Astros got crushed. The Cardinals saved the day's mood by rallying in the ninth. The White Sox and Dodgers also won. Basically flat given how cooked the day looked early.
+
+May 15 -- Pirates all-time choke ruins what could have been a good day. Record: 7-6. Ending ROI: -17.72%. Daily Change: -0.52%. The Pirates had a 6-0 lead and lost 11-9 after a ninth-inning and extra-innings meltdown. The Tigers, Brewers, Braves, Yankees, Cardinals, and Dodgers all won, but the Pirates choke was such a massive swing that RHF still finished slightly negative.
+
+May 16 -- Strong bounce, Red Sox miracle offsets Rays terrorism. Record: 9-6. Ending ROI: -11.82%. Daily Change: +5.90%. The Cardinals, Rockies, Nationals, Brewers, White Sox, Mets, and Giants all won. The Rays collapsed in extras and lost 10-5, but the Red Sox delivered a miracle 3-2 win on a late two-run homer, and the Dodgers demolished the Angels 15-2. RHF gained almost six points.
+
+May 17 -- Mets miracle and Twins hold keep the climb going. Record: 7-5. Ending ROI: -10.62%. Daily Change: +1.20%. The Rays, Braves, and Guardians won. The Mets had the wildest win, tying it with a ninth-inning homer and winning on a weak chopper. The Twins barely survived Milwaukee. The Diamondbacks and Dodgers added easy wins. Small positive day.
+
+May 18 -- Barely positive, Yankees and Mets save the day. Record: 6-5. Ending ROI: -10.56%. Daily Change: +0.06%. The Marlins, Rays, and Guardians started well. The Yankees looked cooked then popped off late to hold on. The Mets blew a 5-3 lead then exploded in the 12th to win 16-7. The A's lost a sickening walk-off loss to the Angels. Technically positive, but mostly a survival day.
+
+May 19 -- Braves rally, Dbacks finally clutch up. Record: 8-5. Ending ROI: -6.68%. Daily Change: +3.88%. A solid recovery day. The Braves, Guardians, and Yankees won. The Mets blew a 5-0 lead and lost. The A's crushed the Angels 14-6, the Diamondbacks finally walked off the Giants after wasting chances, and the Dodgers won on late small-ball chaos.
+
+May 20 -- Could have been a disaster, Rangers/Rays/Mariners saved it. Record: 6-6. Ending ROI: -10.15%. Daily Change: -3.47%. The Phillies and Astros lost early. The Rays saved the early slate coming back from down 3-1. The Rangers had a huge ninth-inning comeback, and the Mariners survived. The Tigers had the most predictable choke, losing 3-2 after taking a 1-0 lead into the ninth. RHF still finished down.
+
+May 21 -- Small slate, A's extra-inning clutch. Record: 4-3. Ending ROI: -8.97%. Daily Change: +1.18%. The Tigers were ass again. The Pirates and Braves won easily. The Mets and Rockies had late struggles. The A's saved the day by beating the Angels in extras.
+
+May 22 -- Big setback with Cubs, Tigers, Mets and Dbacks all selling. Record: 4-6. Ending ROI: -15.01%. Daily Change: -6.04%. The Cubs, Mets, and Tigers all blew leads and lost. The Braves, Mariners, White Sox, and Padres won. But the Rangers and Diamondbacks losses made it a bad day. RHF dropped about six points.
+
+May 23 -- Several lifeless offenses. Record: 6-7. Ending ROI: -17.78%. Daily Change: -2.77%. The Cardinals, Nationals, Twins, and Dodgers won, but the Cubs, Pirates, Mariners, and Rangers all had lifeless offenses and lost. RHF kept bleeding.
+
+May 24 -- Disaster day, Tigers collapse sets the tone. Record: 4-10. Ending ROI: -32.75%. Daily Change: -14.97%. The Tigers led most of the game against the Orioles but gave up a walk-off homer with two outs on an 0-2 pitch. The Blue Jays, Red Sox, Mets, Mariners, Cubs, and Braves all lost too. RHF finished 4-10, dropped almost fifteen points, and fell to -32.75%.
+
+May 25 -- Bottom of the drawdown, Orioles extra-inning miracle keeps the season alive. Record: 6-6. Ending ROI: -35.80%. Daily Change: -3.05%. This was the low point of the season. The Orioles game was the biggest swing and one of the biggest emotional turning points of the year: Baltimore trailed 7-5 in the 13th inning against Tampa, and a loss likely would have pushed RHF to around -40%, putting calling the season on the table. Instead, Baltimore scored three runs in the bottom of the 13th, capped by a Colton Cowser two-run walk-off homer, to win 9-7. RHF still fell to its season low of -35.80% ROI, but the Orioles miracle prevented the true breaking point.
+
+May 26 -- Massive bounce, "we're so back" day. Record: 9-2. Ending ROI: -23.70%. Daily Change: +12.10%. The first true turning point. The Nationals, Pirates, and Orioles won early. The Angels rallied from down 6-4 on a late grand slam. The Yankees, Blue Jays, and Brewers all delivered dominant wins without ever trailing. RHF gained over twelve points -- the "we're so back" bounce after the May 25 bottom.
+
+May 27 -- Follow-through day after the big bounce. Record: 7-4. Ending ROI: -21.49%. Daily Change: +2.21%. The Guardians, Blue Jays, Mariners, and Orioles all won. The Cardinals and Giants both blew leads late. Stacking another positive day after the massive May 26 bounce mattered.
+
+May 28 -- Short slate setback, Cubs bats troll RHF. Record: 1-3. Ending ROI: -26.10%. Daily Change: -4.61%. The White Sox were the lone bright spot. The Pirates lost to the Cubs after Suzuki and Happ, who had been useless in earlier RHF spots, suddenly came through against RHF. The Rangers also got pounded. A bad short slate.
+
+May 29 -- Early collapses everywhere, then walk-off magic saves the day. Record: 7-5. Ending ROI: -24.28%. Daily Change: +1.82%. The Angels, Cubs, and Orioles all blew early leads. Then late magic flipped it: the Pirates, White Sox, Mets, and Brewers all won on walk-offs or extras. The Giants collapsed, but the walk-off cluster turned a disaster into a small winning day.
+
+May 30 -- Big winning day, early slate finally converts. Record: 8-3. Ending ROI: -15.20%. Daily Change: +9.08%. The Rangers pulled off a miracle comeback. The Blue Jays suffered one of the worst collapses of the season, losing after Baltimore erased a 5-1 deficit with a five-run ninth. The Nationals, Red Sox, Angels, Cubs, Braves, and Mariners all won. RHF gained over nine percent.
+
+May 31 -- Strong close to May, Yankees monster inning. Record: 9-4. Ending ROI: -11.28%. Daily Change: +3.92%. The Pirates, Red Sox, Rays, Mets, and Brewers all won. The Yankees fell behind 3-0 to the A's, then scored around 10 runs in the third before making an out, winning 13-8. The Dodgers and Seattle also won. May ended much better than it looked a week earlier.
+
+June 1 -- Slight win, Tigers/Rockies/Mariners all make it insane. Record: 4-5. Ending ROI: -11.00%. Daily Change: +0.28%. The Tigers built a big lead and nearly blew it before holding on. The Rangers and Mariners won. The Rockies had the most insane game, blowing and retaking the lead multiple times before winning 9-8 in the ninth. RHF squeaked out a slight gain.
+
+June 2 -- Losing day but not a full disaster. Record: 5-7. Ending ROI: -14.81%. Daily Change: -3.81%. The Red Sox, Nationals, Yankees, and Royals all lost. The Braves, Rangers, A's, and Rockies won. The Mariners beat the Mets, but the Diamondbacks could not complete a comeback. Down a few percent, but not a full disaster.
+
+June 3 -- Strong bounce-back day and momentum shift. Record: 9-4. Ending ROI: -6.37%. Daily Change: +8.44%. The Marlins, White Sox, Phillies, Red Sox, Braves, Giants, and A's all won. The Angels and Dodgers added easy late wins. The only truly disgusting miss was the Pirates blowing a 9-5 lead. A huge recovery day.
+
+June 4 -- Back into positive ROI. Record: 6-2. Ending ROI: 1.17%. Daily Change: +7.54%. The day RHF crossed back into positive ROI. The Phillies, Yankees, Giants, Cubs, Pirates, and Royals all won. The Braves lost, and the Dodgers choked a 2-0 lead. Still, RHF was positive again.
+
+June 5 -- Immediate giveback after getting positive. Record: 5-7. Ending ROI: -3.92%. Daily Change: -5.09%. The Cubs got destroyed 18-3. The Mariners, Yankees, Blue Jays, and Marlins all lost. The Cardinals, Mets, Nationals, and Brewers won clean, but too many chokes and blowups meant RHF gave back the positive ROI milestone almost immediately.
+
+June 6 -- Strong bounce, Zuber saves the Marlins. Record: 9-3. Ending ROI: 6.43%. Daily Change: +10.35%. The Mariners, Cardinals, Cubs, Blue Jays, White Sox, Nationals, and Brewers all won. The Marlins were the biggest sweat, with journeyman reliever Tyler Zuber -- no career saves entering the game -- striking out the bases-loaded threat to barely hang on. A huge bounce-back.
+
+June 7 -- Breakout day, everything popped off. Record: 11-2. Ending ROI: 22.18%. Daily Change: +15.75%. The true breakout day. The Braves, Phillies, Yankees, Blue Jays, Marlins, A's, and Royals all won. The Rangers game was the cleanest, 10-0 wire to wire. The Brewers, Mets, and Giants also won. RHF surged to 22.18% -- the day RHF was officially back.
+
+June 8 -- Monster day, Brewers all-time classic, and 25% stop-loss implemented. Record: 7-1. Ending ROI: 33.88%. Daily Change: +11.70%. The Mariners, Phillies, Yankees, Padres, Nationals, and Astros all won. The Brewers-A's game was an all-time RHF classic: Milwaukee came back, tied it in the ninth, scored four in the 10th, blew that, then finally won 15-14 in the 12th. RHF jumped to 33.88%, and after reaching that level, a 25% stop-loss was implemented to protect the comeback while still allowing room to keep running -- avoiding the mistake of waiting to hit exactly 40% like earlier in the season.
+
+June 9 -- Tied season-high after multiple sweats. Record: 8-6. Ending ROI: 37.20%. Daily Change: +3.32%. Looked like a classic choke day early with the Mariners, Marlins, Blue Jays, and Pirates all in trouble. Then RHF got clutch: the Blue Jays, Yankees, Mariners, and Marlins all came back to win. RHF tied the season high from the April 16th legacy day at 37.20%.
+
+June 10 -- Over 40% ROI, stop-loss moved to 30%. Record: 8-6. Ending ROI: 40.63%. Daily Change: +3.43%. The Rays, Padres, Marlins, and Phillies won. The Nationals and Dodgers blew big leads. The Rangers, A's, and Angels also won. RHF crossed 40% ROI, and with the fund reaching that milestone, the stop-loss was moved up from 25% to 30%.
+
+June 11 -- Up to 48.14%, stop-loss moved to 35%. Record: 5-1. Ending ROI: 48.14%. Daily Change: +7.51%. The Mets, Marlins, Cubs, Rangers, and Dodgers all won. The only loss was Seattle. RHF went 5-1 and reached 48.14% -- an absurd comeback from the May 25 bottom -- and the stop-loss was moved up again from 30% to 35%, locking in a strong year while still giving RHF room to keep compounding.
+
+June 12 -- First real pullback, Cardinals terrorist bullpen ruins the day. Record: 7-7. Ending ROI: 43.80%. Daily Change: -4.34%. The Guardians, Orioles, Brewers, Diamondbacks, Astros, Mariners, and A's all won. But the Pirates, Rangers, Dodgers, and Cardinals all lost, with the Cardinals blowing multiple late leads as their bullpen gave up three homers in about five batters. The first real pullback from the peak.
+
+June 13 -- Stop-loss sweat, but RHF holds above 35%. Record: 6-7. Ending ROI: 38.33%. Daily Change: -5.47%. The Cardinals, Yankees, Pirates, Dodgers, Cubs, and A's won. The Tigers, Mets, Rangers, Brewers, and Royals all lost. RHF dropped to 38.33%, but critically stayed above the 35% stop.
+
+June 14 -- Big rebound after the stop-loss scare. Record: 8-5. Ending ROI: 44.92%. Daily Change: +6.59%. The Mets, Royals, Brewers, Yankees, Diamondbacks, Giants, Rays, and Rangers all won. The Pirates, Mariners, and Dodgers lost. After falling from 48.14% to 38.33%, RHF bounced back to 44.92% -- a massive response.
+
+June 15 -- Stop-loss sweat, Cubs miracle keeps RHF alive. Record: 5-5. Ending ROI: 40.83%. Daily Change: -4.09%. Felt like RHF was heading straight into the 40% stop. The Nationals and Cardinals delivered saves. The Cubs were the real hostage situation, rallying in the ninth after a leadoff walk and throwing error to win on a bases-loaded walk. RHF fell to 40.83% ROI but stayed above the 40% stop -- given how dead the day looked early, survival was the win.
+
+June 16 -- Massive rebound to new peak, stop-loss moved to 40%. Record: 9-4. Ending ROI: 53.18%. Daily Change: +12.35%. The Phillies, Nationals, Brewers, Twins, Cardinals, Astros, Rockies, Mariners, and Angels all won. The A's blew a 5-3 lead late. RHF surged to 53.18% ROI, the new high-water mark, and the stop-loss was moved up to 40%.
+
+June 17 -- Giveback day, Mets blowout is not enough. Record: 6-7. Ending ROI: 45.93%. Daily Change: -7.25%. The Mets, Dodgers, Yankees, Brewers, Cubs, and Pirates won. The Nationals, Cardinals, Tigers, and Red Sox all had pathetic offensive showings and lost. The Mariners lost late. RHF dropped to 45.93% -- the first real pullback from the 53% peak.
+
+June 18 -- Flat but annoying, Red Sox and Brewers both sell late. Record: 4-4. Ending ROI: 44.45%. Daily Change: -1.48%. The Red Sox tied it late then immediately gave up the go-ahead run. The Brewers blew a 2-1 lead. The Cardinals and Yankees also lost. The Twins, Mariners, Mets, and A's won. RHF slipped slightly to 44.45%.
+
+June 19 -- Wild comeback day, A's miracle headlines the slate. Record: 7-3. Ending ROI: 50.64%. Daily Change: +6.19%. The Cubs and Yankees won easily. The Rangers fell behind 5-0 immediately then answered with six runs to win 9-7. The A's were the headline miracle, falling behind 11-4 before clawing all the way back to win on a bases-loaded walk in extras. RHF climbed back above 50% to 50.64%.
+
+June 20 -- Brutal drawdown back near the stop, Cubs and Brewers chokes sting. Record: 5-9. Ending ROI: 41.44%. Daily Change: -9.20%. The White Sox and Yankees lost early. The Cubs had the most infuriating collapse, going up 5-0 before giving up eight unanswered runs. The Padres and Nationals won, but the Brewers and Pirates both blew leads late. RHF dropped all the way to 41.44%, putting the 40% stop suddenly very real again.
+
+June 21 -- Huge bounce after stop-loss scare, Angels comeback saves the slate. Record: 7-4. Ending ROI: 46.91%. Daily Change: +5.47%. The Brewers scored eight in the second inning. The Cardinals nearly choked a 9-2 lead but held on 12-10. The Astros, Rangers, Pirates, and Phillies won. The Angels had the biggest emotional save, storming back from an early deficit to win 9-7. RHF bounced back to 46.91% -- a massive relief after nearly hitting the stop the day before.
+
+June 22 -- Pullback near the stop, but Brewers, Cardinals, Rangers keep it alive. Record: 4-5. Ending ROI: 42.10%. Daily Change: -4.81%. The Yankees, Rays, and Astros all had rough games. The Rangers, Brewers, Cardinals, and Orioles won. RHF dropped to 42.10% ROI, uncomfortably close to the 40% stop. This was the final slate before a planned travel pause, with RHF's fate left in limbo until active management could resume.
+
+July 5 -- RHF resumes and barely survives the stop-loss danger zone. Record: 7-6. Ending ROI: 42.24%. Daily Change: +0.14%. RHF returned from the pause and immediately appeared headed toward the stop. The Nationals, Orioles, Phillies, Guardians, and Dodgers all lost. The Mets produced the biggest survival win, building a 10-3 lead over Atlanta and barely holding on 10-9. The Cubs, Astros, Tigers, Brewers, Mariners, and Red Sox supplied enough wins for the smallest possible green day. One more loss would have triggered the stop; instead RHF survived at 42.24% ROI.
+
+July 6 -- Mets and Brewers comebacks prevent the stop-loss hit. Record: 5-3. Ending ROI: 46.88%. Daily Change: +4.64%. Looked like another stop-loss day after the Phillies were embarrassed 15-1 and the Astros blew a 6-1 lead. The Brewers erased a 3-0 deficit with four runs in the seventh. The Mets were even more dramatic, tying it with a two-out ninth-inning homer, giving it right back, then winning in the 10th. The Yankees, Giants, and Dodgers also won. RHF climbed to 46.88% ROI, with the Mets and Brewers slamming the stop-loss trapdoor shut.
+
+July 7 -- Biggest day of the season, Rockies +285 creates new high. Record: 11-3. Ending ROI: 68.57%. Daily Change: +21.69%. The biggest RHF day of the season. The Brewers won both games of their doubleheader, and the Tigers, Rays, Astros, Phillies, Red Sox, Twins, Rangers, and Padres all came through. In the last game of the night, the Rockies delivered the historic swing: down 3-1 going into the eighth against the Dodgers, they scored three off multiple Dodgers errors and escaped a ninth-inning jam to win 4-3. At +285, it was the biggest underdog cash in RHF history. RHF finished 11-3, jumped to a new season high of 68.57%, and the stop-loss was moved up to 55% -- the final legacy spike.
+
+July 8 -- Sharp pullback, but late wins keep RHF above 60%. Record: 6-7. Ending ROI: 61.69%. Daily Change: -6.88%. A pullback after the massive high. The Giants, Yankees, and Pirates were all shut out early. The Orioles, Phillies, Brewers, and Rangers also lost or were never competitive. The Tigers, Mets, Red Sox, Dodgers, and Padres won late, and the Twins walked it off. RHF gave back nearly seven points but stayed above 60%, ending the day at 61.69% ROI, still above the raised stop.
+
+July 9 -- Stop-loss finally hits, season ends at 50.57%. Record: 4-7. Ending ROI: 50.57%. Daily Change: -11.12%. The final day of the season. The Pirates, Rays, Twins, A's, and Mariners all faded after competitive starts. The Mets won stress-free. The Orioles were the main sweat, falling behind 2-1 before a pinch-hit two-run double gave them the lead, then holding on 3-2. The Phillies and Brewers won late, but the Padres and Rockies losses officially triggered the raised stop. RHF finished the season at 50.57% ROI. Left for dead at -35.80%, the fund rallied all the way to a new high near 70%, raised the stop multiple times, and ultimately locked the year at 50.57% -- securing its fifth winning year in seven years.

@@ -18,6 +18,7 @@ import csv
 import os
 import re
 from collections import defaultdict
+from pathlib import Path
 
 import chromadb
 import voyageai
@@ -25,9 +26,13 @@ from dotenv import load_dotenv
 
 load_dotenv()  # reads .env in the current directory, if present
 
-NARRATIVE_PATH = "data/rhf_2026_season_review.txt"
-BET_LOG_PATH = "data/rhf_bets.csv"
-CHROMA_PATH = "chroma_db"
+# Resolve relative to this file's own location, not the current working
+# directory, so `python ingest.py` behaves the same regardless of where
+# it's launched from.
+BASE_DIR = Path(__file__).resolve().parent
+NARRATIVE_PATH = str(BASE_DIR / "data" / "rhf_2026_season_review.txt")
+BET_LOG_PATH = str(BASE_DIR / "data" / "rhf_2026_bet_log.csv")
+CHROMA_PATH = str(BASE_DIR / "chroma_db")
 COLLECTION_NAME = "rhf_season_review"
 
 # Voyage's recommended general-purpose embedding model as of writing.
@@ -178,6 +183,7 @@ def load_bet_log(path: str) -> list[dict]:
                     "odds": odds,
                     "result": row["Result"],
                     "net_units": round(net, 3),
+                    "portfolio_value": row["Portfolio Value"].strip(),
                     "roi": row["ROI"].strip(),
                 }
             )
@@ -221,10 +227,10 @@ def chunk_bet_log(bets: list[dict]) -> list[dict]:
             )
         # Only ~94 rows in the whole CSV carry an end-of-day snapshot (the
         # last bet of each day) -- attach it when present.
-        eod = next((b for b in day_bets if b["roi"]), None)
+        eod = next((b for b in day_bets if b["portfolio_value"]), None)
         if eod:
             lines.append(
-                f"  End of day: ROI {eod['roi']}"
+                f"  End of day: Portfolio {eod['portfolio_value']}, ROI {eod['roi']}"
             )
 
         chunks.append(
@@ -288,6 +294,92 @@ def chunk_bet_log(bets: list[dict]) -> list[dict]:
     return chunks
 
 
+def extract_daily_stats(text: str) -> list[dict]:
+    """
+    Parses the exact 'Record / Ending ROI / Daily Change' figures straight
+    out of the narrative doc's day-by-day entries.
+
+    This exists specifically to answer superlative questions ("what was the
+    worst day", "best day", "biggest single-day swing") correctly. Semantic
+    retrieval alone can't answer these: it fetches chunks that sound like a
+    plausible match (dramatic language, e.g. "disaster", "collapse"), not
+    the chunk with the mathematically lowest number. The only reliable fix
+    is to actually compute the answer here, at ingest time, and embed it
+    as its own explicit fact -- not to rely on the LLM to compare 94
+    retrieved numbers correctly (it also won't reliably see all 94 if only
+    a handful get retrieved for a given query).
+    """
+    stat_pattern = re.compile(
+        r"((?:January|February|March|April|May|June|July|August|September|"
+        r"October|November|December)\s+\d{1,2})\s+--.*?"
+        r"Record:\s*(\d+-\d+)\.\s*Ending ROI:\s*([+-]?\d+\.\d+)%\.\s*"
+        r"Daily Change:\s*([+-]?\d+\.\d+)%",
+        re.DOTALL,
+    )
+    entries = re.split(
+        r"\n\n(?=(?:January|February|March|April|May|June|July|August|"
+        r"September|October|November|December)\s+\d{1,2}\s+--)",
+        text,
+    )
+
+    days = []
+    for e in entries:
+        m = stat_pattern.match(e.strip())
+        if m:
+            days.append(
+                {
+                    "label": m.group(1),
+                    "record": m.group(2),
+                    "ending_roi": float(m.group(3)),
+                    "daily_change": float(m.group(4)),
+                }
+            )
+    return days
+
+
+def build_superlative_chunks(days: list[dict]) -> list[dict]:
+    """Precomputed season-wide facts, embedded as their own chunks so
+    'best/worst day' style questions retrieve the actual correct answer
+    instead of whatever sounds most dramatic."""
+    if not days:
+        return []
+
+    by_daily_change = sorted(days, key=lambda d: d["daily_change"])
+    worst_5 = by_daily_change[:5]
+    best_5 = list(reversed(by_daily_change[-5:]))
+
+    by_roi = sorted(days, key=lambda d: d["ending_roi"])
+    season_low = by_roi[0]
+    season_high = by_roi[-1]
+
+    worst_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in worst_5)
+    best_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in best_5)
+
+    superlative_text = (
+        f"Season Superlatives (precomputed from all {len(days)} days of the season, "
+        f"by exact Daily Change percentage -- this is the authoritative answer to "
+        f"'best day' / 'worst day' questions):\n"
+        f"The single WORST day of the season by daily ROI change was {worst_5[0]['label']} "
+        f"at {worst_5[0]['daily_change']:+.2f}%. "
+        f"The 5 worst days in order were: {worst_lines}.\n"
+        f"The single BEST day of the season by daily ROI change was {best_5[0]['label']} "
+        f"at {best_5[0]['daily_change']:+.2f}%. "
+        f"The 5 best days in order were: {best_lines}.\n"
+        f"The season's lowest point (Ending ROI trough) was {season_low['label']} "
+        f"at {season_low['ending_roi']:+.2f}% ROI. "
+        f"The season's highest point (Ending ROI peak) was {season_high['label']} "
+        f"at {season_high['ending_roi']:+.2f}% ROI."
+    )
+
+    return [
+        {
+            "text": superlative_text,
+            "section": "Season Analytics",
+            "label": "Season Superlatives (Best/Worst Days)",
+        }
+    ]
+
+
 def main():
     api_key = os.environ.get("VOYAGE_API_KEY")
     if not api_key:
@@ -304,6 +396,12 @@ def main():
     print(f"  {len(narrative_chunks)} narrative chunks")
 
     all_chunks = list(narrative_chunks)
+
+    daily_stats = extract_daily_stats(narrative_text)
+    superlative_chunks = build_superlative_chunks(daily_stats)
+    print(f"  {len(superlative_chunks)} precomputed superlative chunk(s) "
+          f"(from {len(daily_stats)} parsed days)")
+    all_chunks.extend(superlative_chunks)
 
     if os.path.exists(BET_LOG_PATH):
         print("Loading bet log CSV...")

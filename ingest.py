@@ -472,12 +472,27 @@ def extract_daily_stats(text: str) -> list[dict]:
     return days
 
 
-def build_superlative_chunks(days: list[dict]) -> list[dict]:
+def build_superlative_chunks(days: list[dict], day_narratives: dict[str, str] | None = None) -> list[dict]:
     """Precomputed season-wide facts, embedded as their own chunks so
     'best/worst day' style questions retrieve the actual correct answer
-    instead of whatever sounds most dramatic."""
+    instead of whatever sounds most dramatic.
+
+    day_narratives, if provided, maps a day label (e.g. "April 16") to its
+    full narrative chunk text. We embed the #1 best and #1 worst day's
+    actual narrative directly INSIDE this chunk, rather than leaving it as
+    a separate chunk the retriever has to also happen to pick. Without
+    this, the superlative chunk (which wins retrieval because it literally
+    contains "best day"/"worst day") can come back alone, while the
+    specific April-16/April-19 narrative chunks lose out to other
+    similarly dramatic-sounding days and never make the final top-k --
+    since every day in the season uses equally punchy language, vector
+    search has no way to know which two days it should be extra sure to
+    also retrieve.
+    """
     if not days:
         return []
+
+    day_narratives = day_narratives or {}
 
     by_daily_change = sorted(days, key=lambda d: d["daily_change"])
     worst_5 = by_daily_change[:5]
@@ -489,6 +504,11 @@ def build_superlative_chunks(days: list[dict]) -> list[dict]:
 
     worst_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in worst_5)
     best_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in best_5)
+
+    best_day_label = best_5[0]["label"]
+    worst_day_label = worst_5[0]["label"]
+    best_day_narrative = day_narratives.get(best_day_label, "").strip()
+    worst_day_narrative = day_narratives.get(worst_day_label, "").strip()
 
     superlative_text = (
         f"Season Superlatives (precomputed from all {len(days)} days of the season, "
@@ -505,6 +525,11 @@ def build_superlative_chunks(days: list[dict]) -> list[dict]:
         f"The season's highest point (Ending ROI peak) was {season_high['label']} "
         f"at {season_high['ending_roi']:+.2f}% ROI."
     )
+
+    if best_day_narrative:
+        superlative_text += f"\n\nFull narrative for the BEST day ({best_day_label}):\n{best_day_narrative}"
+    if worst_day_narrative:
+        superlative_text += f"\n\nFull narrative for the WORST day ({worst_day_label}):\n{worst_day_narrative}"
 
     return [
         {
@@ -608,7 +633,18 @@ def main():
     all_chunks = list(narrative_chunks)
 
     daily_stats = extract_daily_stats(narrative_text)
-    superlative_chunks = build_superlative_chunks(daily_stats)
+
+    # Build a label -> full narrative text lookup from the day-by-day chunks
+    # we just created, so the superlative chunk below can embed the actual
+    # best/worst day's story directly rather than depending on that separate
+    # chunk also getting retrieved.
+    day_narratives = {
+        c["label"]: c["text"]
+        for c in narrative_chunks
+        if c["section"] == "Day-by-Day Season Review"
+    }
+
+    superlative_chunks = build_superlative_chunks(daily_stats, day_narratives)
     print(f"  {len(superlative_chunks)} precomputed superlative chunk(s) "
           f"(from {len(daily_stats)} parsed days)")
     all_chunks.extend(superlative_chunks)

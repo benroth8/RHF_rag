@@ -472,64 +472,86 @@ def extract_daily_stats(text: str) -> list[dict]:
     return days
 
 
-def build_superlative_chunks(days: list[dict], day_narratives: dict[str, str] | None = None) -> list[dict]:
+def build_superlative_chunks(
+    days: list[dict],
+    day_narratives: dict[str, str] | None = None,
+    narrative_depth: int = 10,
+) -> list[dict]:
     """Precomputed season-wide facts, embedded as their own chunks so
     'best/worst day' style questions retrieve the actual correct answer
     instead of whatever sounds most dramatic.
 
     day_narratives, if provided, maps a day label (e.g. "April 16") to its
-    full narrative chunk text. We embed the #1 best and #1 worst day's
-    actual narrative directly INSIDE this chunk, rather than leaving it as
-    a separate chunk the retriever has to also happen to pick. Without
-    this, the superlative chunk (which wins retrieval because it literally
-    contains "best day"/"worst day") can come back alone, while the
-    specific April-16/April-19 narrative chunks lose out to other
-    similarly dramatic-sounding days and never make the final top-k --
-    since every day in the season uses equally punchy language, vector
-    search has no way to know which two days it should be extra sure to
-    also retrieve.
+    full narrative chunk text. We embed the full narrative for the top
+    `narrative_depth` best AND worst days directly INSIDE this chunk,
+    ranked and labeled (1st, 2nd, 3rd...), rather than leaving them as
+    separate chunks the retriever has to also happen to pick.
+
+    Why rank-label and embed several, not just #1: a question like "what
+    was the 2nd best day" has the exact same retrieval problem as "what
+    was the best day" -- vector search can't tell the 2nd-best day's
+    narrative apart from any other dramatic-sounding day, so without this,
+    only the #1 day would reliably resolve and every other rank would keep
+    failing the same way. Covering the top 10 of each answers the large
+    majority of realistic "Nth best/worst" questions from one chunk that's
+    already guaranteed to win retrieval for this topic.
     """
     if not days:
         return []
 
     day_narratives = day_narratives or {}
+    depth = min(narrative_depth, len(days))
 
     by_daily_change = sorted(days, key=lambda d: d["daily_change"])
-    worst_5 = by_daily_change[:5]
-    best_5 = list(reversed(by_daily_change[-5:]))
+    worst_ranked = by_daily_change[:depth]
+    best_ranked = list(reversed(by_daily_change[-depth:]))
 
     by_roi = sorted(days, key=lambda d: d["ending_roi"])
     season_low = by_roi[0]
     season_high = by_roi[-1]
 
-    worst_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in worst_5)
-    best_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in best_5)
+    worst_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in worst_ranked)
+    best_lines = "; ".join(f"{d['label']} ({d['daily_change']:+.2f}%)" for d in best_ranked)
 
-    best_day_label = best_5[0]["label"]
-    worst_day_label = worst_5[0]["label"]
-    best_day_narrative = day_narratives.get(best_day_label, "").strip()
-    worst_day_narrative = day_narratives.get(worst_day_label, "").strip()
+    def ordinal(n: int) -> str:
+        if 11 <= n % 100 <= 13:
+            suffix = "th"
+        else:
+            suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        return f"{n}{suffix}"
 
     superlative_text = (
         f"Season Superlatives (precomputed from all {len(days)} days of the season, "
         f"by exact Daily Change percentage -- this is the authoritative answer to "
-        f"'best day' / 'worst day' questions):\n"
-        f"The single WORST day of the season by daily ROI change was {worst_5[0]['label']} "
-        f"at {worst_5[0]['daily_change']:+.2f}%. "
-        f"The 5 worst days in order were: {worst_lines}.\n"
-        f"The single BEST day of the season by daily ROI change was {best_5[0]['label']} "
-        f"at {best_5[0]['daily_change']:+.2f}%. "
-        f"The 5 best days in order were: {best_lines}.\n"
+        f"'best day' / 'worst day' / 'Nth best or worst day' questions):\n"
+        f"The single WORST day of the season by daily ROI change was {worst_ranked[0]['label']} "
+        f"at {worst_ranked[0]['daily_change']:+.2f}%. "
+        f"The {depth} worst days in order were: {worst_lines}.\n"
+        f"The single BEST day of the season by daily ROI change was {best_ranked[0]['label']} "
+        f"at {best_ranked[0]['daily_change']:+.2f}%. "
+        f"The {depth} best days in order were: {best_lines}.\n"
         f"The season's lowest point (Ending ROI trough) was {season_low['label']} "
         f"at {season_low['ending_roi']:+.2f}% ROI. "
         f"The season's highest point (Ending ROI peak) was {season_high['label']} "
         f"at {season_high['ending_roi']:+.2f}% ROI."
     )
 
-    if best_day_narrative:
-        superlative_text += f"\n\nFull narrative for the BEST day ({best_day_label}):\n{best_day_narrative}"
-    if worst_day_narrative:
-        superlative_text += f"\n\nFull narrative for the WORST day ({worst_day_label}):\n{worst_day_narrative}"
+    best_narratives = []
+    for i, d in enumerate(best_ranked, start=1):
+        text = day_narratives.get(d["label"], "").strip()
+        if text:
+            best_narratives.append(f"{ordinal(i)} BEST day ({d['label']}):\n{text}")
+
+    worst_narratives = []
+    for i, d in enumerate(worst_ranked, start=1):
+        text = day_narratives.get(d["label"], "").strip()
+        if text:
+            worst_narratives.append(f"{ordinal(i)} WORST day ({d['label']}):\n{text}")
+
+    if best_narratives:
+        superlative_text += "\n\n--- Full narratives, best days ranked ---\n\n" + "\n\n".join(best_narratives)
+    if worst_narratives:
+        superlative_text += "\n\n--- Full narratives, worst days ranked ---\n\n" + "\n\n".join(worst_narratives)
 
     return [
         {

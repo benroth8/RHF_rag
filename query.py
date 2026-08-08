@@ -43,7 +43,7 @@ COLLECTION_NAME = "rhf_season_review"
 EMBED_MODEL = "voyage-3.5"
 RERANK_MODEL = "rerank-2.5"
 CLAUDE_MODEL = "claude-sonnet-4-6"
-TOP_K = 5              # final number of chunks handed to Claude
+TOP_K = 8              # final number of chunks handed to Claude
 CANDIDATE_K = 20       # wider pool pulled from vector search, before reranking
 
 app = FastAPI(title="RHF Season Review RAG API")

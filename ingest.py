@@ -172,6 +172,108 @@ def chunk_fund_overview(text: str) -> list[dict]:
     return chunks
 
 
+def compute_tiered_fee(roi_pct: float, investment: float) -> dict:
+    """
+    Applies RHF's documented tiered fee structure to a single year's ROI.
+
+    Per the fund overview: fees are calculated on a TIERED basis -- each
+    rate applies only to the portion of returns falling within that
+    bracket, not to the total return. Brackets:
+      Negative ROI:     0%
+      0% - 25% ROI:     15%
+      25% - 100% ROI:   30%
+      Above 100% ROI:   45%
+
+    E.g. a 140.9% ROI year doesn't pay 45% on the whole return -- it pays
+    15% on the 0-25% slice, 30% on the 25-100% slice, and 45% only on the
+    slice above 100%.
+    """
+    if roi_pct <= 0:
+        return {
+            "profit": round(investment * roi_pct / 100, 2),
+            "fee": 0.0,
+            "net_profit": round(investment * roi_pct / 100, 2),
+            "ending_value": round(investment * (1 + roi_pct / 100), 2),
+        }
+
+    bracket_0_25 = min(roi_pct, 25)
+    bracket_25_100 = max(0.0, min(roi_pct, 100) - 25)
+    bracket_over_100 = max(0.0, roi_pct - 100)
+
+    fee = investment * (
+        (bracket_0_25 / 100) * 0.15
+        + (bracket_25_100 / 100) * 0.30
+        + (bracket_over_100 / 100) * 0.45
+    )
+    profit = investment * roi_pct / 100
+    net_profit = profit - fee
+
+    return {
+        "profit": round(profit, 2),
+        "fee": round(fee, 2),
+        "net_profit": round(net_profit, 2),
+        "ending_value": round(investment + net_profit, 2),
+    }
+
+
+def extract_historical_roi(text: str) -> list[dict]:
+    """Parses the 'YYYY: X.X%' lines out of the fund overview's Historical
+    Performance section."""
+    years = []
+    for m in re.finditer(r"(\d{4}):\s*([+-]?\d+\.\d+)%", text):
+        years.append({"year": int(m.group(1)), "roi_pct": float(m.group(2))})
+    return years
+
+
+def build_fee_calculation_chunk(historical_roi: list[dict], example_investment: float = 100_000) -> list[dict]:
+    """
+    Precomputes exactly what a $100K investment would have paid in fees
+    each year, applying RHF's real tiered fee structure to the real
+    historical ROI figures.
+
+    Same rationale as the earlier superlative chunks: this requires
+    multi-step numeric reasoning across 7 different data points (each
+    year's ROI run through a 4-bracket tiered formula), which retrieval +
+    an LLM will not reliably get right on the fly, especially when
+    negative-ROI daily snapshots from the 2026 season narrative are
+    floating around the same vector store and can get mistaken for the
+    season's actual final number. Precomputing removes that risk entirely.
+    """
+    lines = []
+    total_fees = 0.0
+    for y in sorted(historical_roi, key=lambda d: d["year"]):
+        result = compute_tiered_fee(y["roi_pct"], example_investment)
+        total_fees += result["fee"]
+        lines.append(
+            f"{y['year']}: ROI {y['roi_pct']:+.1f}%, profit "
+            f"${result['profit']:,.2f}, fee ${result['fee']:,.2f}, "
+            f"net to investor ${result['net_profit']:,.2f}, "
+            f"ending value ${result['ending_value']:,.2f}"
+        )
+
+    text = (
+        f"Fee Calculation Example -- ${example_investment:,.0f} investment, "
+        f"applied to RHF's actual historical ROI by year using the real "
+        f"tiered fee structure (0% on negative ROI, 15% on the 0-25% "
+        f"bracket, 30% on the 25-100% bracket, 45% on the portion above "
+        f"100%; each rate applies only to its own bracket of returns, not "
+        f"the total return):\n\n"
+        + "\n".join(lines)
+        + f"\n\nTotal fees paid across all {len(historical_roi)} years on a "
+        f"${example_investment:,.0f} investment (assuming the same "
+        f"${example_investment:,.0f} were reinvested fresh each year, not "
+        f"compounded across years): ${total_fees:,.2f}."
+    )
+
+    return [
+        {
+            "text": text,
+            "section": "Fund Overview",
+            "label": f"Fee Calculation Example (${example_investment:,.0f} investment, all years)",
+        }
+    ]
+
+
 def normalize_date_label(date_str: str) -> str:
     """Converts '3/25' -> 'March 25' so bet-log chunks and narrative chunks
     use matching labels for the same day, keeping retrieval consistent."""
@@ -531,6 +633,12 @@ def main():
         overview_chunks = chunk_fund_overview(overview_text)
         print(f"  {len(overview_chunks)} fund overview chunks")
         all_chunks.extend(overview_chunks)
+
+        historical_roi = extract_historical_roi(overview_text)
+        fee_chunks = build_fee_calculation_chunk(historical_roi)
+        print(f"  {len(fee_chunks)} precomputed fee-calculation chunk(s) "
+              f"(from {len(historical_roi)} parsed years)")
+        all_chunks.extend(fee_chunks)
     else:
         print(f"  No fund overview found at {FUND_OVERVIEW_PATH}, skipping.")
         print(f"  No bet log found at {BET_LOG_PATH}, skipping.")

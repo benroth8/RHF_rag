@@ -1,0 +1,63 @@
+RHF (Roth Hedge Fund) 2027 -- Fund Overview
+
+RHF is an MLB investment fund, established in 2020.
+Contact: rothhedgefund@gmail.com
+
+## Historical Performance
+
+Season-by-season final ROI (rounded to 1 decimal point):
+2020: 140.9%
+2021: 131.3%
+2022: 10.0%
+2023: -61.8%
+2024: 57.3%
+2025: -63.2%
+2026: 50.6%
+
+## Fee Structure
+
+RHF charges no management fee -- fees are purely performance-based, calculated
+on a tiered bracket basis where each rate applies only to the portion of
+returns within that bracket, not to the total return.
+
+Fee brackets:
+Negative ROI: 0% fee
+0% to 25% ROI: 15% fee
+25% to 100% ROI: 30% fee
+Above 100% ROI: 45% fee
+
+## Additional Fund Info
+
+Strategy: MLB predictive modeling and capital deployment.
+Minimum investment: $2,000.
+Season start: Opening Day (date TBD for 2027 season).
+Deposit deadline: TBD, 2027.
+Latest possible season end: MLB Trade Deadline (date TBD for 2027 season).
+Investment tracking: Daily spreadsheet updates provided to investors.
+
+## Risk Management
+
+Daily bet sizing uses a 7-day rolling average NAV (net asset value). Each
+individual bet risks 2.25% of the average of that rolling NAV and the
+initial investment amount.
+
+Once RHF approaches the 40% ROI range, a trailing stop-loss activates at
+management's discretion, protecting gains while still allowing continued
+upside. When the stop-loss is triggered, the RHF season concludes before
+the MLB trade deadline, and all funds minus any applicable fees are paid
+out to investors.
+
+## The Model
+
+RHF uses a proprietary neural-network-structured model incorporating
+offensive, defensive, baserunning, and pitching statistics, rest days,
+home/away splits, divisional matchups, situational spots, and game-time
+factors. The model is optimized for pre-trade-deadline games, where roster
+stability and team incentives are most predictable.
+
+## Disclaimer
+
+This document is for informational purposes only and does not constitute
+an offer to sell or a solicitation to buy securities. Past performance
+does not guarantee future results. All investments involve risk, including
+possible loss of principal. RHF LLC.

@@ -32,6 +32,7 @@ load_dotenv()  # reads .env in the current directory, if present
 BASE_DIR = Path(__file__).resolve().parent
 NARRATIVE_PATH = str(BASE_DIR / "data" / "rhf_2026_season_review.txt")
 BET_LOG_PATH = str(BASE_DIR / "data" / "rhf_2026_bet_log.csv")
+FUND_OVERVIEW_PATH = str(BASE_DIR / "data" / "rhf_fund_overview.txt")
 CHROMA_PATH = str(BASE_DIR / "chroma_db")
 COLLECTION_NAME = "rhf_season_review"
 
@@ -135,6 +136,38 @@ def chunk_document(text: str) -> list[dict]:
                         "label": sub_label,
                     }
                 )
+
+    return chunks
+
+
+def chunk_fund_overview(text: str) -> list[dict]:
+    """
+    Chunks the fund overview one-pager by its '## ' section headers
+    (Historical Performance, Fee Structure, Additional Fund Info, Risk
+    Management, The Model, Disclaimer). Each section is short and
+    self-contained, so one chunk per section is the right granularity here
+    -- no need for the finer day-by-day splitting used on the narrative doc.
+    """
+    chunks = []
+    sections = re.split(r"\n(?=## )", text)
+
+    for section in sections:
+        section = section.strip()
+        if not section:
+            continue
+        header_match = re.match(r"^##\s*(.+)", section)
+        if header_match:
+            label = header_match.group(1).strip()
+        else:
+            # The doc's title/intro block before the first '## ' header
+            label = "Fund Overview - Intro"
+        chunks.append(
+            {
+                "text": section,
+                "section": "Fund Overview",
+                "label": label,
+            }
+        )
 
     return chunks
 
@@ -490,6 +523,16 @@ def main():
         print(f"  {len(winrate_chunks)} precomputed win-rate superlative chunk(s)")
         all_chunks.extend(winrate_chunks)
     else:
+        print(f"  No bet log found at {BET_LOG_PATH}, skipping.")
+
+    if os.path.exists(FUND_OVERVIEW_PATH):
+        print("Loading fund overview one-pager...")
+        overview_text = load_document(FUND_OVERVIEW_PATH)
+        overview_chunks = chunk_fund_overview(overview_text)
+        print(f"  {len(overview_chunks)} fund overview chunks")
+        all_chunks.extend(overview_chunks)
+    else:
+        print(f"  No fund overview found at {FUND_OVERVIEW_PATH}, skipping.")
         print(f"  No bet log found at {BET_LOG_PATH}, skipping.")
 
     print(f"Total chunks: {len(all_chunks)}")

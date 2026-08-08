@@ -19,6 +19,7 @@ Then:
 """
 
 import os
+from pathlib import Path
 from typing import List
 
 import anthropic
@@ -31,11 +32,19 @@ from pydantic import BaseModel
 
 load_dotenv()  # reads .env in the current directory, if present
 
-CHROMA_PATH = "chroma_db"
+# Resolve relative to this file's own location, not the current working
+# directory -- otherwise `uvicorn query:app` fails with "Directory 'static'
+# does not exist" if it's ever launched from outside the project root.
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+
+CHROMA_PATH = str(BASE_DIR / "chroma_db")
 COLLECTION_NAME = "rhf_season_review"
 EMBED_MODEL = "voyage-3.5"
+RERANK_MODEL = "rerank-2.5"
 CLAUDE_MODEL = "claude-sonnet-4-6"
-TOP_K = 8
+TOP_K = 5              # final number of chunks handed to Claude
+CANDIDATE_K = 20       # wider pool pulled from vector search, before reranking
 
 app = FastAPI(title="RHF Season Review RAG API")
 
@@ -94,6 +103,7 @@ class DebugChunk(BaseModel):
     section: str
     label: str
     distance: float
+    rerank_score: float | None = None
 
 
 class AskResponse(BaseModel):
@@ -103,25 +113,42 @@ class AskResponse(BaseModel):
 
 
 def retrieve(question: str, top_k: int) -> List[dict]:
+    """
+    Two-stage retrieval:
+      1. Vector search pulls a wide candidate pool (CANDIDATE_K) from Chroma
+         -- fast, but embedding similarity alone is a fairly blunt signal.
+      2. Voyage's reranker re-scores those candidates against the actual
+         question and we keep only the true top `top_k`.
+
+    Why bother with a second stage: embedding search ranks by vector
+    distance, which approximates relevance but often gets the ORDER wrong
+    among the top handful of results -- exactly the kind of thing that
+    made the earlier "worst day" bug easy to hit. A reranker looks at the
+    actual query and each candidate document together (rather than
+    comparing two vectors in isolation) and is measurably better at
+    surfacing the truly most relevant chunk into the top spot.
+    """
     vo = get_voyage_client()
     collection = get_chroma_collection()
 
     # input_type="query" (vs "document" used at ingest time) is a Voyage-specific
     # optimization -- asymmetric embedding for queries vs. indexed content
     # improves retrieval accuracy over embedding both the same way.
-    result = vo.embed([question], model=EMBED_MODEL, input_type="query")
-    query_embedding = result.embeddings[0]
+    embed_result = vo.embed([question], model=EMBED_MODEL, input_type="query")
+    query_embedding = embed_result.embeddings[0]
 
+    # Stage 1: wide candidate pool via vector search
+    candidate_n = max(CANDIDATE_K, top_k)
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=top_k,
+        n_results=candidate_n,
     )
 
-    chunks = []
+    candidates = []
     for doc, meta, dist in zip(
         results["documents"][0], results["metadatas"][0], results["distances"][0]
     ):
-        chunks.append(
+        candidates.append(
             {
                 "text": doc,
                 "section": meta.get("section", ""),
@@ -129,7 +156,25 @@ def retrieve(question: str, top_k: int) -> List[dict]:
                 "distance": dist,
             }
         )
-    return chunks
+
+    if not candidates:
+        return []
+
+    # Stage 2: rerank the candidate pool, keep the true top `top_k`
+    rerank_result = vo.rerank(
+        query=question,
+        documents=[c["text"] for c in candidates],
+        model=RERANK_MODEL,
+        top_k=top_k,
+    )
+
+    reranked = []
+    for r in rerank_result.results:
+        chunk = dict(candidates[r.index])
+        chunk["rerank_score"] = r.relevance_score
+        reranked.append(chunk)
+
+    return reranked
 
 
 def build_prompt(question: str, chunks: List[dict]) -> str:
@@ -144,7 +189,7 @@ Keep the answer tight: 2-4 sentences for a simple factual question, and no
 more than a short paragraph even for a broader question. Skip preamble like
 "Based on the context provided" -- just answer directly. Mention the
 specific date(s) inline (e.g. "On May 25...") rather than a separate
-citation list at the end. 
+citation list at the end.
 
 Match the voice of the source material: blunt, dramatic, trash-talking
 sports commentary. Use words like "terrorist," "bum," "ass," and "choke"
@@ -195,7 +240,11 @@ def ask(req: AskRequest):
     if req.debug:
         debug_chunks = [
             DebugChunk(
-                text=c["text"], section=c["section"], label=c["label"], distance=c["distance"]
+                text=c["text"],
+                section=c["section"],
+                label=c["label"],
+                distance=c["distance"],
+                rerank_score=c.get("rerank_score"),
             )
             for c in chunks
         ]
@@ -209,5 +258,12 @@ def health():
 
 
 # Serve the simple UI at the root URL. Mounted last so it doesn't shadow
-# the /ask and /health API routes above.
-app.mount("/", StaticFiles(directory="static", html=True), name="static")
+# the /ask and /health API routes above. Fails loudly with a clear message
+# if the static folder is genuinely missing, rather than a bare traceback.
+if not STATIC_DIR.exists():
+    raise RuntimeError(
+        f"Expected a 'static' folder at {STATIC_DIR} containing index.html, "
+        f"but it doesn't exist. Make sure static/index.html was copied into "
+        f"your project alongside query.py."
+    )
+app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")
